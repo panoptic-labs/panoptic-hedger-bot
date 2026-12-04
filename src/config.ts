@@ -82,7 +82,7 @@ function boundedInteger(min: number, max: number, defaultValue?: number) {
     .transform(Number)
     .refine(Number.isSafeInteger, 'must be a safe integer')
     .refine((value) => value >= min && value <= max, `must be between ${min} and ${max}`)
-  return defaultValue === undefined ? schema : schema.default(String(defaultValue))
+  return defaultValue === undefined ? schema : schema.prefault(String(defaultValue))
 }
 
 function integerAtLeast(min: number, defaultValue?: number) {
@@ -92,7 +92,7 @@ function integerAtLeast(min: number, defaultValue?: number) {
     .transform(Number)
     .refine(Number.isSafeInteger, 'must be a safe integer')
     .refine((value) => value >= min, `must be at least ${min}`)
-  return defaultValue === undefined ? schema : schema.default(String(defaultValue))
+  return defaultValue === undefined ? schema : schema.prefault(String(defaultValue))
 }
 
 function boundedBigint(min: bigint, max: bigint, defaultValue?: bigint) {
@@ -101,7 +101,7 @@ function boundedBigint(min: bigint, max: bigint, defaultValue?: bigint) {
     .regex(/^(0|[1-9]\d*)$/, 'must be a plain non-negative integer')
     .transform(BigInt)
     .refine((value) => value >= min && value <= max, `must be between ${min} and ${max}`)
-  return defaultValue === undefined ? schema : schema.default(defaultValue.toString())
+  return defaultValue === undefined ? schema : schema.prefault(defaultValue.toString())
 }
 
 // Signed variant of boundedBigint: accepts an optional leading minus sign so a
@@ -113,7 +113,7 @@ function boundedSignedBigint(min: bigint, max: bigint, defaultValue: bigint) {
     .regex(/^-?(0|[1-9]\d*)$/, 'must be a plain integer')
     .transform(BigInt)
     .refine((value) => value >= min && value <= max, `must be between ${min} and ${max}`)
-    .default(defaultValue.toString())
+    .prefault(defaultValue.toString())
 }
 
 function boundedAmount(
@@ -136,7 +136,7 @@ function boundedAmount(
       }
     })
     .refine((value) => value >= minimum && value <= maximum, `must be between ${min} and ${max}`)
-    .default(defaultValue)
+    .prefault(defaultValue)
 }
 
 const boundedGwei = (min: string, max: string, defaultValue: string) =>
@@ -144,10 +144,11 @@ const boundedGwei = (min: string, max: string, defaultValue: string) =>
 const boundedEth = (min: string, max: string, defaultValue: string) =>
   boundedAmount(parseEther, min, max, defaultValue)
 
-// Default LP-positions subgraph (Ethereum mainnet) — the same deployment the
-// monitor bot reads. Indexes plain Uniswap v3/v4 LP positions.
-export const DEFAULT_LP_SUBGRAPH_URL =
-  'https://api.goldsky.com/api/public/project_cl9gc21q105380hxuh8ks53k3/subgraphs/panoptic-subgraph-lp-mainnet/v2_prod/gn'
+// Default LP-positions source (Ethereum mainnet): the LP indexer
+// (packages/lp-indexer), which speaks the LP subgraph's GraphQL dialect, so an
+// LP_SUBGRAPH_URL still pointing at the Goldsky LP subgraph keeps working.
+// Indexes plain Uniswap v3/v4 LP positions.
+export const DEFAULT_LP_SUBGRAPH_URL = 'https://lp-indexer-mainnet.up.railway.app/graphql'
 
 /** Default for LP_SUBGRAPH_MAX_LAG_BLOCKS; shared with the setup wizard's preview. */
 export const DEFAULT_LP_SUBGRAPH_MAX_LAG_BLOCKS = 50n
@@ -221,7 +222,7 @@ const rawEnvSchema = z
     MIN_MARGIN_RESERVE_BPS: boundedBigint(500n, 9_000n, 2_000n),
     // Loose Safe balances are visible in diagnostics but excluded from hedge
     // delta unless the operator explicitly opts in.
-    HEDGE_WALLET_BALANCES: booleanSchema.default('false'),
+    HEDGE_WALLET_BALANCES: booleanSchema.prefault('false'),
 
     // Emergency deleverager (optional, opt-in; see README). When enabled the bot
     // EOA holds a second, burn-only role key on the same Roles modifier and
@@ -229,7 +230,7 @@ const rawEnvSchema = z
     // buffer (distance to liquidation) falls below the trigger — options first
     // (ranked by the simulated close+rehedge health impact), rehedging the freed
     // delta in-cycle. Runs even while the pool is paused (safe-mode is close-only).
-    DELEVERAGER_ENABLED: booleanSchema.default('false'),
+    DELEVERAGER_ENABLED: booleanSchema.prefault('false'),
     // Defaults to the SDK's canonical deleverager role key; set only when the
     // modifier was scoped with a custom key.
     DELEVERAGER_ROLE_KEY: bytes32Schema.optional(),
@@ -321,13 +322,13 @@ const rawEnvSchema = z
     POLL_INTERVAL_MS: integerAtLeast(5_000, 300_000),
     // Permissionless direct-EOA recovery call. Opt-in because it spends keeper
     // gas independently of hedge dispatches; live use is activation-bound.
-    ORACLE_POKE_ENABLED: booleanSchema.default('false'),
+    ORACLE_POKE_ENABLED: booleanSchema.prefault('false'),
     // Gas-less owner flow: the keeper executes queued Safe transactions once the
     // owners' off-chain signatures reach the threshold, paying the gas itself.
     // Opt-in and activation-bound because it spends keeper gas on owner intents.
-    SAFE_RELAY_ENABLED: booleanSchema.default('false'),
-    DRY_RUN: booleanSchema.default('false'),
-    BALANCE_FIRST_ENABLED: booleanSchema.default('false'),
+    SAFE_RELAY_ENABLED: booleanSchema.prefault('false'),
+    DRY_RUN: booleanSchema.prefault('false'),
+    BALANCE_FIRST_ENABLED: booleanSchema.prefault('false'),
 
     // Optional
     // Block floor for the SDK position-event scan (syncPositions). Defaults to
@@ -348,7 +349,7 @@ const rawEnvSchema = z
     // LP positions are read from the LP subgraph; delta is only ADDED to the
     // hedge when HEDGE_INCLUDE_LP=true AND the subgraph is fresh (see guard).
     LP_SUBGRAPH_URL: z.string().url().default(DEFAULT_LP_SUBGRAPH_URL),
-    HEDGE_INCLUDE_LP: booleanSchema.default('false'),
+    HEDGE_INCLUDE_LP: booleanSchema.prefault('false'),
     // Max blocks the LP subgraph head may lag chain head before LP delta is
     // treated as unavailable (observe-only). Guards against a still-syncing
     // subgraph causing a mis-hedge.
@@ -367,8 +368,8 @@ const rawEnvSchema = z
     // True only after onboarding/migration has installed the reviewed Roles
     // scopes and token approvals. Enabling execution without provisioning is
     // rejected below.
-    SFPM_SWAP_PROVISIONED: booleanSchema.default('false'),
-    SFPM_SWAP_ENABLED: booleanSchema.default('false'),
+    SFPM_SWAP_PROVISIONED: booleanSchema.prefault('false'),
+    SFPM_SWAP_ENABLED: booleanSchema.prefault('false'),
     // Off-venue execution is intentionally v3-only. A v4 PoolManager custody
     // design needs a separate reviewed accounting/authorization model.
     SFPM_SWAP_POOL_VERSION: z.literal('v3').default('v3'),

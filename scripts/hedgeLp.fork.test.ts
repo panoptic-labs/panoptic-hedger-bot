@@ -81,7 +81,7 @@ function subgraphStub(positions: unknown[], headBlock: bigint): typeof fetch {
       json: async () => ({
         data: {
           _meta: { block: { number: Number(headBlock) } },
-          account: { lpPositions: positions },
+          uniswapLpPositions: positions,
         },
       }),
     }) as Response) as unknown as typeof fetch

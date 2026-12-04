@@ -269,7 +269,7 @@ it writes (and for the manual path). The full annotated list lives in
 | `DRY_RUN` | | `true` simulates via `eth_call`; live also requires `pnpm activate` |
 | `UNISWAP_LP_OWNER` | | Extra address (besides the Safe) holding plain Uniswap v3/v4 LP positions on this pool's pair; scanned alongside the Safe — see [Hedging Uniswap LP positions](#hedging-uniswap-lp-positions). |
 | `HEDGE_INCLUDE_LP` | | `true` folds same-pair Uniswap LP delta into the hedge (only while the LP subgraph is fresh); default `false` = observe-only. |
-| `LP_SUBGRAPH_URL` | | LP-positions subgraph (defaults to the mainnet deployment). |
+| `LP_SUBGRAPH_URL` | | LP-positions source (defaults to the mainnet LP indexer; a Goldsky LP subgraph URL also works). |
 | `LP_SUBGRAPH_MAX_LAG_BLOCKS` | | Max blocks the LP subgraph may lag chain head before LP delta is ignored, default `50`. |
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | | Legacy built-in alerting (set both to enable). Prefer [@panopticMonitorBot](https://t.me/panopticMonitorBot) instead — see Getting started. |
 
@@ -295,8 +295,9 @@ hedges the combined Panoptic + LP book.
 neutralized by an in-pool hedge). Each is priced at the pool's current tick via
 the SDK's concentrated-liquidity delta (`getLpGreeks`).
 
-**Data source:** LP positions are read from the Panoptic LP subgraph
-(`LP_SUBGRAPH_URL`) — one GraphQL query per owner per cycle, no extra RPC. The
+**Data source:** LP positions are read from the Panoptic LP indexer
+(`LP_SUBGRAPH_URL`, which serves the LP subgraph's GraphQL dialect) — one
+GraphQL query per owner per cycle, no extra RPC. The
 same data powers [@panopticMonitorBot](https://t.me/panopticMonitorBot)'s
 `/greeks` (send `/monitor <address>` there to eyeball Δ/Γ/value first).
 

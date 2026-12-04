@@ -55,7 +55,7 @@ function subgraphStub(
           data: {
             _meta:
               opts.headBlock === null ? null : { block: { number: opts.headBlock ?? HEAD_BLOCK } },
-            account: byOwner[owner] ? { lpPositions: byOwner[owner] } : null,
+            uniswapLpPositions: byOwner[owner] ?? [],
           },
         }
     return {
@@ -155,8 +155,8 @@ describe('readSafeLpPositions', () => {
     ])
   })
 
-  it('returns an empty (ok) result when an owner has no account node', async () => {
-    const fetcher = subgraphStub({}) // account: null for every owner
+  it('returns an empty (ok) result when an owner has no positions', async () => {
+    const fetcher = subgraphStub({}) // no positions for any owner
     const result = await readSafeLpPositions({
       url: 'http://subgraph',
       owners: [SAFE as `0x${string}`],

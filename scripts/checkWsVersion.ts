@@ -14,8 +14,8 @@ export function assertSupportedWsVersion(candidate: string): void {
   }
   const [major = 0, minor = 0] = version
 
-  if (major < 8 || (major === 8 && minor < 21)) {
-    throw new Error('hedger runtime requires ws 8.21.0 or later')
+  if (major < 8 || (major === 8 && minor < 23)) {
+    throw new Error('hedger runtime requires ws 8.23.0 or later (GHSA-37g9-w4hg-h9qr)')
   }
 }
 

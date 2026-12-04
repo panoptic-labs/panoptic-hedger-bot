@@ -8,9 +8,9 @@ describe('ws release version gate', () => {
     (version) => expect(() => assertSupportedWsVersion(version)).toThrow(/malformed|prerelease/),
   )
 
-  it('enforces the 8.21.0 minimum', () => {
-    expect(() => assertSupportedWsVersion('8.20.99')).toThrow(/8\.21\.0/)
-    expect(() => assertSupportedWsVersion('8.21.0')).not.toThrow()
+  it('enforces the 8.23.0 minimum', () => {
+    expect(() => assertSupportedWsVersion('8.22.99')).toThrow(/8\.23\.0/)
+    expect(() => assertSupportedWsVersion('8.23.0')).not.toThrow()
     expect(() => assertSupportedWsVersion('9.0.0')).not.toThrow()
   })
 })

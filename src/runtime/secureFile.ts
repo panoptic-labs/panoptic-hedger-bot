@@ -59,7 +59,7 @@ function assertSecureFile(stat: Stats, kind: string): void {
 
 export function readSecureJson<T>(
   target: string,
-  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+  schema: z.ZodType<T, unknown>,
   options: { maxBytes: number; invalid: 'null' | 'throw' },
 ): T | null {
   let fd: number | undefined
@@ -101,11 +101,7 @@ export function readSecureText(target: string, maxBytes: number): string {
   }
 }
 
-export function writeSecureJson<T>(
-  target: string,
-  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
-  value: T,
-): void {
+export function writeSecureJson<T>(target: string, schema: z.ZodType<T, unknown>, value: T): void {
   const validated = schema.parse(value)
   writeSecureText(target, `${JSON.stringify(validated, null, 2)}\n`)
 }

@@ -157,7 +157,7 @@ const enabledTimedHedgeSchema = z
     path: ['minDriftBps'],
     message: 'timed hedge minimum drift must be below the delta threshold',
   })
-export const deployStateSchema: z.ZodType<DeployState, z.ZodTypeDef, unknown> = z
+export const deployStateSchema: z.ZodType<DeployState, unknown> = z
   .object({
     version: z.literal(1),
     safeMode: z.enum(['new', 'existing']),

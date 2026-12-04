@@ -40,35 +40,33 @@ const responseSchema = z.object({
   data: z
     .object({
       _meta: z.object({ block: z.object({ number: z.number().int().nonnegative() }) }).nullable(),
-      account: z
-        .object({
-          lpPositions: z.array(
-            z.object({
-              liquidity: z.string(),
-              tickLower: z.string(),
-              tickUpper: z.string(),
-              pool: z.object({
-                token0: z.object({ id: z.string() }),
-                token1: z.object({ id: z.string() }),
-              }),
-            }),
-          ),
-        })
-        .nullable(),
+      uniswapLpPositions: z.array(
+        z.object({
+          liquidity: z.string(),
+          tickLower: z.string(),
+          tickUpper: z.string(),
+          pool: z
+            .object({
+              token0: z.object({ id: z.string() }),
+              token1: z.object({ id: z.string() }),
+            })
+            .nullable(),
+        }),
+      ),
     })
     .optional(),
   errors: z.array(z.object({ message: z.string() })).optional(),
 })
 
-const QUERY = `query HedgerLpPositions($a: ID!) {
+// Top-level `uniswapLpPositions` filtered by owner: served by both the LP
+// indexer and the Goldsky LP subgraph (the indexer has no `account` entity).
+const QUERY = `query HedgerLpPositions($a: String!) {
   _meta { block { number } }
-  account(id: $a) {
-    lpPositions(first: 1000, where: { isOpen: 1 }) {
-      liquidity
-      tickLower
-      tickUpper
-      pool { token0 { id } token1 { id } }
-    }
+  uniswapLpPositions(first: 1000, where: { owner: $a, isOpen: 1 }) {
+    liquidity
+    tickLower
+    tickUpper
+    pool { token0 { id } token1 { id } }
   }
 }`
 
@@ -106,7 +104,8 @@ export async function readSafeLpPositions(
 
         const block = body.data?._meta?.block.number
         const positions: LpPositionForHedge[] = []
-        for (const p of body.data?.account?.lpPositions ?? []) {
+        for (const p of body.data?.uniswapLpPositions ?? []) {
+          if (p.pool === null) continue
           if (p.pool.token0.id.toLowerCase() !== token0) continue
           if (p.pool.token1.id.toLowerCase() !== token1) continue
           const liquidity = BigInt(p.liquidity)
