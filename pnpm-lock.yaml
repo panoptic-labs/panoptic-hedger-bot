@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@panoptic-eng/sdk':
-        specifier: 1.0.90
-        version: 1.0.90(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))
+        specifier: 1.0.91
+        version: 1.0.91(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))
       '@tanstack/react-query':
         specifier: 5.45.1
         version: 5.45.1(react@18.2.0)
@@ -31,7 +31,7 @@ importers:
         version: 2.55.2(typescript@5.9.3)(zod@4.6.7)
       ws:
         specifier: ^8.23.0
-        version: 8.23.1
+        version: 8.23.2
       zod:
         specifier: ^4.6.6
         version: 4.6.7
@@ -827,8 +827,8 @@ packages:
   '@open-draft/until@2.1.0':
     resolution: {integrity: sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==}
 
-  '@panoptic-eng/sdk@1.0.90':
-    resolution: {integrity: sha512-HMXBUDOpyFfXOvADLVqnHuc6qwIpNd/xgREbntCXJGe8feKnWvUycs8O62MIk1iDl3dPgIp2hlPNkBcsLAEr+A==}
+  '@panoptic-eng/sdk@1.0.91':
+    resolution: {integrity: sha512-2deXeHxCnde5nY1Xtgjaljxj7yfyNhSKOW2gD51hMftdszZTvtxwaX3mitj/DKl+IuLklFtjGvOQAA79hm+Ing==}
     peerDependencies:
       '@tanstack/react-query': ^5.45.0
       react: ^18.2.0 || ^19.0.0
@@ -3020,8 +3020,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3604,7 +3604,7 @@ snapshots:
 
   '@open-draft/until@2.1.0': {}
 
-  '@panoptic-eng/sdk@1.0.90(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))':
+  '@panoptic-eng/sdk@1.0.91(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))':
     dependencies:
       decimal.js: 10.6.0
       graphql: 16.14.2
@@ -5241,9 +5241,9 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isows@1.0.7(ws@8.23.1):
+  isows@1.0.7(ws@8.23.2):
     dependencies:
-      ws: 8.23.1
+      ws: 8.23.2
 
   iterator.prototype@1.1.5:
     dependencies:
@@ -6001,9 +6001,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@4.6.7)
-      isows: 1.0.7(ws@8.23.1)
+      isows: 1.0.7(ws@8.23.2)
       ox: 0.14.30(typescript@5.9.3)(zod@4.6.7)
-      ws: 8.23.1
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -6144,7 +6144,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.1: {}
+  ws@8.23.2: {}
 
   y18n@5.0.8: {}
 
