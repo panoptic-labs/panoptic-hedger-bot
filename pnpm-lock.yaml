@@ -31,7 +31,7 @@ importers:
         version: 2.55.2(typescript@5.9.3)(zod@4.6.7)
       ws:
         specifier: ^8.23.0
-        version: 8.23.2
+        version: 8.23.3
       zod:
         specifier: ^4.6.6
         version: 4.6.7
@@ -3020,8 +3020,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.2:
-    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+  ws@8.23.3:
+    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -5241,9 +5241,9 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isows@1.0.7(ws@8.23.2):
+  isows@1.0.7(ws@8.23.3):
     dependencies:
-      ws: 8.23.2
+      ws: 8.23.3
 
   iterator.prototype@1.1.5:
     dependencies:
@@ -6001,9 +6001,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@4.6.7)
-      isows: 1.0.7(ws@8.23.2)
+      isows: 1.0.7(ws@8.23.3)
       ox: 0.14.30(typescript@5.9.3)(zod@4.6.7)
-      ws: 8.23.2
+      ws: 8.23.3
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -6144,7 +6144,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.2: {}
+  ws@8.23.3: {}
 
   y18n@5.0.8: {}
 
