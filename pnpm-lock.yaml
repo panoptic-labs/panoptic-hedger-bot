@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@panoptic-eng/sdk':
-        specifier: 1.0.97
-        version: 1.0.97(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))
+        specifier: 1.0.98
+        version: 1.0.98(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))
       '@tanstack/react-query':
         specifier: 5.45.1
         version: 5.45.1(react@18.2.0)
@@ -827,8 +827,8 @@ packages:
   '@open-draft/until@2.1.0':
     resolution: {integrity: sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==}
 
-  '@panoptic-eng/sdk@1.0.97':
-    resolution: {integrity: sha512-UarYdx+RCl3OATa8zAD3tWOmgexrjvT16gLtYF0gukURNVJM8dfRTB7PAHW/A+32yO5eQbtdMXAdMFHNO6mySg==}
+  '@panoptic-eng/sdk@1.0.98':
+    resolution: {integrity: sha512-wF9ccOJxpPoJUycxc7TbhDd/2m3Vuc62jytmYLs0T0028X+G+cQpjZ7qkZRSrsGMpCUbBiuZ+mnlluKGo1HMxQ==}
     peerDependencies:
       '@tanstack/react-query': ^5.45.0
       react: ^18.2.0 || ^19.0.0
@@ -3604,7 +3604,7 @@ snapshots:
 
   '@open-draft/until@2.1.0': {}
 
-  '@panoptic-eng/sdk@1.0.97(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))':
+  '@panoptic-eng/sdk@1.0.98(@tanstack/react-query@5.45.1(react@18.2.0))(react@18.2.0)(viem@2.55.2(typescript@5.9.3)(zod@4.6.7))':
     dependencies:
       decimal.js: 10.6.0
       graphql: 16.14.2
